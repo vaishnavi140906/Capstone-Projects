@@ -36,70 +36,106 @@ function Resources({ resources, searchResources, filterResources, sortResources 
     };
 
     return (
-        <div>
+        <div className="resources-page">
 
-            <h1>Available Resources</h1>
+            {/* Page Heading */}
+            <div className="resources-header">
+                <h1>Available Resources</h1>
 
-            <p>Explore useful information and support resources for women.</p>
+                <p>
+                    Explore useful information and support resources
+                    for women.
+                </p>
+            </div>
 
-            <h3>Search Resources</h3>
+            {/* Search Section */}
+            <div className="search-area">
 
-            <input
-                type="text"
-                placeholder="Search resource..."
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-            />
+                <h3>Search Resources</h3>
 
-            <button onClick={handleSearch}>
-                Search
-            </button>
+                <div className="search-section">
 
-            <button onClick={showAllResources}>
-                Show All
-            </button>
+                    <input
+                        type="text"
+                        placeholder="Search resource..."
+                        value={search}
+                        onChange={(event) => setSearch(event.target.value)}
+                    />
 
-            <h3>Filter by Category</h3>
+                    <button onClick={handleSearch}>
+                        Search
+                    </button>
 
-            <select
-                value={category}
-                onChange={(event) => handleFilter(event.target.value)}
-            >
-                <option value="">All Categories</option>
-                <option value="Legal Support">Women's Rights</option>
-                <option value="Government Schemes">Government Schemes</option>
-                <option value="Helplines">Helplines</option>
-                <option value="Support Organizations">Support Organizations</option>
-            </select>
+                    <button onClick={showAllResources}>
+                        Show All
+                    </button>
 
-            <button onClick={sortResources}>
-                Sort by ID
-            </button>
-
-            <h3>Available Resources</h3>
-
-            <div className="resource-container">
-
-                {resources.length > 0 ? (
-
-                    resources.map((resource) => (
-
-                        <ResourceCard
-                            key={resource._id}
-                            resource={resource}
-                            onViewDetails={setSelectedResource}
-                        />
-
-                    ))
-
-                ) : (
-
-                    <p>No resources found.</p>
-
-                )}
+                </div>
 
             </div>
 
+            {/* Filter Section */}
+            <div className="filter-area">
+
+                <h3>Filter by Category</h3>
+
+                <div className="filter-section">
+
+                    <select
+                        value={category}
+                        onChange={(event) => handleFilter(event.target.value)}
+                    >
+                        <option value="">All Categories</option>
+                        <option value="Women's Rights">Women's Rights</option>
+                        <option value="Government Schemes">Government Schemes</option>
+                        <option value="Helplines">Helplines</option>
+                        <option value="Support Organizations">Support Organizations</option>
+                    </select>
+
+                    <button onClick={sortResources}>
+                        Sort by ID
+                    </button>
+
+                </div>
+
+            </div>
+
+            {/* Available Resources */}
+            <div className="available-resources">
+
+                <h2>Available Resources</h2>
+
+                <div className="resource-container">
+
+                    {resources && resources.length > 0 ? (
+
+                        resources.map((resource) => (
+
+                            <ResourceCard
+                                key={resource._id}
+                                resource={resource}
+                                onViewDetails={setSelectedResource}
+                            />
+
+                        ))
+
+                    ) : (
+
+                        <div className="no-resources">
+                            <h3>No Resources Found</h3>
+                            <p>
+                                No resources are currently available.
+                                Try another search or select Show All.
+                            </p>
+                        </div>
+
+                    )}
+
+                </div>
+
+            </div>
+
+            {/* Resource Details */}
             {selectedResource && (
 
                 <div className="resource-details">
@@ -112,9 +148,13 @@ function Resources({ resources, searchResources, filterResources, sortResources 
 
                     <p>Description: {selectedResource.description}</p>
 
-                    <p>Contact Number: {selectedResource.contactNumber || "Not Available"}</p>
+                    <p>
+                        Contact Number: {selectedResource.contactNumber || "Not Available"}
+                    </p>
 
-                    <p>Website: {selectedResource.websiteLink || "Not Available"}</p>
+                    <p>
+                        Website: {selectedResource.websiteLink || "Not Available"}
+                    </p>
 
                     <p>
                         Date Added: {selectedResource.dateAdded
