@@ -39,7 +39,6 @@ function Home() {
                             Learn about women's legal rights,
                             equality and protection.
                         </p>
-                        <Link to="/resources">View Resources</Link>
                     </div>
 
                     <div className="category-card">
@@ -48,7 +47,6 @@ function Home() {
                             Discover government schemes and
                             benefits available for women.
                         </p>
-                        <Link to="/resources">View Resources</Link>
                     </div>
 
                     <div className="category-card">
@@ -57,7 +55,6 @@ function Home() {
                             Find important helpline numbers
                             for assistance and emergency support.
                         </p>
-                        <Link to="/resources">View Resources</Link>
                     </div>
 
                     <div className="category-card">
@@ -66,7 +63,6 @@ function Home() {
                             Explore organizations that provide
                             guidance and support for women.
                         </p>
-                        <Link to="/resources">View Resources</Link>
                     </div>
 
                 </div>
