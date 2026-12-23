@@ -1,4 +1,5 @@
-
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -47,7 +48,10 @@ const resourcesSchema = new mongoose.Schema({
     "description": String,
     "contactNumber": String,
     "websiteLink": String,
-    "dateAdded": Date
+    "dateAdded": {
+        "type": Date,
+        "default": Date.now
+    }
 });
 
 //7. Create a Resource model

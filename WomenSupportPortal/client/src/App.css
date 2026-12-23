@@ -480,6 +480,7 @@ p {
 /* Dashboard Statistics */
 
 .dashboard-stats {
+
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 20px;
@@ -501,6 +502,32 @@ p {
 .stat-card h2 {
     font-size: 30px;
     color: #D81B60;
+    background: #FFF5F7;
+    padding: 18px 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.dashboard-stats h3 {
+    margin-bottom: 12px;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.stat-item {
+    background-color: white;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #F8DCE5;
+}
+
+.stat-item p {
+    margin: 0;
+    font-size: 15px;
 }
 
 /* Dashboard Actions */
@@ -673,6 +700,10 @@ p {
         min-width: 650px;
     }
 
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     /* Resources */
 
     .resources-page {
@@ -717,6 +748,9 @@ p {
 
 @media (max-width: 480px) {
 
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
     .resources-header h1 {
         font-size: 26px;
     }

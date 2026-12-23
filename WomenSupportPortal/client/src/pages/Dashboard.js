@@ -43,19 +43,32 @@ function Dashboard({ resources, stats, deleteResource, admin, logout }) {
                 Welcome, {admin ? admin.name : "Admin"}!
             </p>
 
+            {/* Resource Summary */}
             <div className="dashboard-stats">
+
                 <h3>Resource Summary</h3>
 
-                <p>Total Resources: {resources.length}</p>
+                <div className="stats-container">
 
-                {stats.map((item, index) => (
-                    <p key={index}>
-                        {item._id}: {item.totalResources}
-                    </p>
-                ))}
+                    <div className="stat-item">
+                        <p>Total Resources: {resources.length}</p>
+                    </div>
+
+                    {stats.map((item, index) => (
+                        <div className="stat-item" key={index}>
+                            <p>
+                                {item._id}: {item.totalResources}
+                            </p>
+                        </div>
+                    ))}
+
+                </div>
+
             </div>
 
+            {/* Dashboard Actions */}
             <div className="dashboard-actions">
+
                 <button onClick={showAddResource} className="add-button">
                     + Add Resource
                 </button>
@@ -63,12 +76,16 @@ function Dashboard({ resources, stats, deleteResource, admin, logout }) {
                 <button onClick={handleLogout} className="logout-button">
                     Logout
                 </button>
+
             </div>
 
+            {/* Manage Resources */}
             <h3>Manage Resources</h3>
 
             <div className="table-container">
+
                 <table className="resource-table">
+
                     <thead>
                         <tr>
                             <th>Title</th>
@@ -79,14 +96,20 @@ function Dashboard({ resources, stats, deleteResource, admin, logout }) {
                     </thead>
 
                     <tbody>
+
                         {resources.map((resource) => (
+
                             <tr key={resource._id}>
+
                                 <td>{resource.title}</td>
+
                                 <td>{resource.category}</td>
+
                                 <td>{resource.description}</td>
 
                                 <td>
                                     <div className="action-buttons">
+
                                         <button
                                             className="edit-button"
                                             onClick={() => navigate("/editresource/" + resource._id)}
@@ -100,12 +123,18 @@ function Dashboard({ resources, stats, deleteResource, admin, logout }) {
                                         >
                                             Delete
                                         </button>
+
                                     </div>
                                 </td>
+
                             </tr>
+
                         ))}
+
                     </tbody>
+
                 </table>
+
             </div>
 
         </div>
